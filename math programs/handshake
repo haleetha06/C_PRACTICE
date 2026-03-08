@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main() {
+    int n = 5; // total number of people
+    int m = 4; // total number of handshake pairs
+    int handshakes[4][2] = {
+        {2, 1},
+        {1, 3},
+        {1, 4},
+        {1, 5}
+    };
+
+    int count[n + 1]; // to count appearances
+    for (int i = 0; i <= n; i++)
+        count[i] = 0;
+
+    // Count each appearance
+    for (int i = 0; i < m; i++) {
+        count[handshakes[i][0]]++;
+        count[handshakes[i][1]]++;
+    }
+
+    // Find the person with count == n - 1
+    int host = -1;
+    for (int i = 1; i <= n; i++) {
+        if (count[i] == n - 1) {
+            host = i;
+            break;
+        }
+    }
+
+    if (host != -1)
+        printf("Host is %d.\n", host);
+    else
+        printf("Host not found.\n");
+
+    return 0;
+}
